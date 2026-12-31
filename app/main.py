@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+from .config import CORS_ORIGINS
 import asyncio
 from contextlib import asynccontextmanager
 
@@ -42,10 +42,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:4200",
-        "http://127.0.0.1:4200",
-    ],
+   allow_origins=CORS_ORIGINS,
+    allow_credentials=True,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
